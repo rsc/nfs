@@ -1,0 +1,22 @@
+ALL=\
+	c0.cover.pdf \
+	c1.nfs.intro.pdf \
+	c2.net.svcs.pdf \
+	c3.rpc.prog.pdf \
+	c4.xdr.spec.pdf \
+	c5.rpc.spec.pdf \
+	c6.nfs.spec.pdf \
+	c7.yp.spec.pdf \
+	c8.ipc.prim.pdf \
+	c9.net.impl.pdf \
+	sysadmin.doc.pdf \
+
+all:V: $ALL
+
+%.pdf: %
+	cat $stem | pic | tbl | eqn | troff -ms sunhead.ms - | dpost >$stem.ps
+	ps2pdf $stem.ps $stem.pdf
+	rm $stem.ps
+
+clean:V:
+	rm -f *.ps *.pdf
