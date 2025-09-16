@@ -62,7 +62,7 @@ as if they were on the local machine.
 .LP
 The NFS was not designed by extending the \*(Un\(dg
 operating system onto the network.
-.FS 
+.FS
 \(dg \*(Un is a trademark of AT&T in the USA and other countries
 .FE
 Instead, the NFS was designed to fit into Sun's
@@ -199,15 +199,15 @@ a generalized implementation of
 that are unique across filesystems.
 .LP
 The Remote Procedure Call (RPC) facility
-provides a mechanism whereby one process (the 
+provides a mechanism whereby one process (the
 .I caller
-process) can have another process (the 
+process) can have another process (the
 .I server
 process) execute a procedure call,
 as if the caller process had executed the procedure call
 in its own address space (as in the local model of a procedure call).
 Because the caller and the server are now two separate processes,
-they no longer have to live on the same physical machine.  
+they no longer have to live on the same physical machine.
 .LP
 The RPC mechanism is implemented as a library of procedures,
 plus a specification for portable data transmission,
@@ -216,7 +216,7 @@ Both RPC and XDR are portable,
 providing a kind of standard I/O library
 for interprocess communication.
 Thus programmers now have a standardized access to sockets
-without having to be concerned about the low-level details of the 
+without having to be concerned about the low-level details of the
 .LW accept ,
 .LW bind,
 and
@@ -250,7 +250,7 @@ Sun users may be familiar with
 It is a remote copy utility program
 that uses the networking facilities of 4.2 BSD
 to copy files from one machine to another.
-.LW Rcp 
+.LW Rcp
 allows data transfer only in units of files.
 The client of
 .LW rcp
@@ -289,7 +289,7 @@ but are available on a machine called
 .LW docserv .
 You can mount the directory containing the manuals as follows:
 .LS
-client#  \f(LB/etc/mount docserv:/usr/man /usr/man\fP
+client#  \f(CB/etc/mount docserv:/usr/man /usr/man\fP
 .LF
 Note that you have to be superuser in order to do this.
 Now you can use the
@@ -366,7 +366,7 @@ line from C6.s to C10.n
 line from C6.s to C12.n
 line from C6.s to C14.n
 .PE
-.NH 2 
+.NH 2
 Exporting a Filesystem
 .LP
 Suppose that you and a colleague
@@ -402,14 +402,14 @@ file if necessary whenever it receives a request for a remote mount.
 Now your colleague can remote mount the source directory
 by issuing this command:
 .LS
-cohort#  \f(LB/etc/mount client:/usr/proj /usr/proj\fP
+cohort#  \f(CB/etc/mount client:/usr/proj /usr/proj\fP
 .LF
 Since both you and your colleague will be able to change files on
 .I /usr/proj ,
 it would be best to use the
 .I sccs (1)
 source code control system for concurrency control.
-.NH 2 
+.NH 2
 Administering a Server Machine
 .LP
 System administrators must know how to set up
@@ -418,7 +418,7 @@ can mount all the necessary filesystems.
 You export filesystems (that is, make them available)
 by placing appropriate lines in the
 .I /etc/exports
-file.  
+file.
 Here is a sample
 .I /etc/exports
 file for a typical server machine:
@@ -448,9 +448,9 @@ command.
 .bp
 .NH
 Architecture of NFS
-.NH 2 
+.NH 2
 Design Goals
-.NH 3 
+.NH 3
 Transparent Information Access
 .LP
 Users are able to get directly to the files they want
@@ -469,7 +469,7 @@ so appropriate services must be integrated on a network.
 In keeping with its policy of supplying open systems,
 Sun is promoting the NFS as a standard for the exchange of data
 between different machines and operating systems.
-.NH 3 
+.NH 3
 Easily Extensible
 .LP
 A distributed system must have an architecture that
@@ -481,7 +481,7 @@ That is, the NFS does not depend on
 extending the underlying operating system onto the network,
 but instead offers a set of protocols for data exchange.
 These protocols can be easily extended.
-.NH 3 
+.NH 3
 Easy Network Administration
 .LP
 The administration of large networks can be complicated and time-consuming.
@@ -529,7 +529,7 @@ non-UNIX operating systems and non-Sun machines.
 YP servers do not interpret data,
 so it is possible for new databases to take advantage
 of the YP service without modifying the servers.
-.NH 3 
+.NH 3
 Reliable
 .LP
 Reliability of the \*(Un-based
@@ -554,7 +554,7 @@ in a complex network of heterogeneous systems,
 many of which are not under the control
 of a disciplined operations staff,
 and which may be running untested systems often rebooted without warning.
-.NH 3 
+.NH 3
 High Performance
 .LP
 The flexibility of the NFS allows configuration for a variety of
@@ -587,7 +587,7 @@ Our performance goal was to achieve the same throughput as a
 previous release of the system that used the network only as a disk
 (and thus did not permit sharing).
 This goal has been achieved.
-.NH 2 
+.NH 2
 The NFS Implementation
 .LP
 In the Sun implementation of the NFS,
@@ -600,7 +600,7 @@ in the Sun implementation of the NFS,
 thereby insuring compatibility for existing applications.
 .bp
 .LP
-.I Vnodes 
+.I Vnodes
 are a re-implementation of
 .I inodes
 that cleanly separate filesystem operations
@@ -725,7 +725,7 @@ thus, it is possible for any machine to be client, server or both.
 Users at client machines with disks can arrange to share over the NFS
 without having to appeal to a system administrator,
 or configure a different system on their workstation.
-.NH 2 
+.NH 2
 The NFS Interface
 .LP
 As mentioned in the preceding section,
@@ -749,7 +749,7 @@ an uninterpreted identifier, starting byte address, and length in bytes.
 Commands are provided for NFS servers to initiate service (
 .I mountd ),
 and to serve a portion of their filesystem to the network (
-.I /etc/exports ). 
+.I /etc/exports ).
 Many commands are provided for constructing
 the YP database facility.
 A client builds its view of the filesystems
@@ -758,20 +758,20 @@ available on the network with the
 command.
 .LP
 The NFS interface is defined so that a server can be
-.I stateless . 
+.I stateless .
 This means that a server does not have to remember from one transaction
 to the next anything about its clients, transactions completed
-or files operated on.  For example, there is no 
+or files operated on.  For example, there is no
 .I open
 operation,
 as this would imply state in the server;  of course, the
-\*(Un interface uses an 
+\*(Un interface uses an
 .I open
 operation, but the information in the \*(Un
 operation is remembered by the client for use in later NFS operations.
 .bp
 .LP
-An interesting problem occurs when a \*(Un application 
+An interesting problem occurs when a \*(Un application
 .I unlink s
 an open file.  This is done to achieve the effect of a temporary file
 that is automatically removed when the application terminates.
@@ -780,7 +780,7 @@ will remove the file, since the server does not remember that the file is
 open.  Thus, subsequent operations on the file will fail.
 In order to avoid state on the server, the client operating system
 detects the situation, renames the file rather than unlinking it, and
-.I unlink s 
+.I unlink s
 the file when the application terminates.  In certain failure
 cases, this leaves unwanted ``temporary'' files on the server;
 these files are removed as a part of periodic filesystem maintenance.
@@ -795,35 +795,35 @@ A \*(Un client of the NFS
 command;  thus, it is natural for the \*(Un
 client to initiate its contact with the NFS and build its view
 of the filesystem on the network
-via an extended 
+via an extended
 .I mount
 command.
-This 
+This
 .I mount
 command does not imply state in the server, since
 it only acquires information for the client
 to establish contact with a server.
-The 
+The
 .I mount
 command may be issued at any time, but is typically
 executed as a part of client initialization.
 The corresponding
 .I unmount
 command (which replaces the \*(Un
-.I umount ) 
-is only an informative message to the server, 
+.I umount )
+is only an informative message to the server,
 but it does change state in
 the client by modifying its view of the filesystem on the network.
 .LP
 The major advantage of a stateless server is robustness in the
-face of client, server or network failures.  
+face of client, server or network failures.
 Should a client
 fail, it is not necessary for a server (or human administrator)
-to take any action to continue normal operation.  
+to take any action to continue normal operation.
 Should a
 server or the network fail, it is only necessary that clients
 continue to attempt to complete NFS operations until the
-server or network is fixed. 
+server or network is fixed.
 This robustness is especially important in a
 complex network of heterogeneous systems, many of which are not under the
 control of a disciplined operations staff and may be running
@@ -831,18 +831,18 @@ untested systems and/or may be rebooted without warning.
 .LP
 An NFS server can be a client of another NFS server.
 However, a server will not act as an intermediary between a client and
-another server.  
+another server.
 Instead, a client may ask what remote mounts the server
-has and then attempt to make similar remote mounts.  
+has and then attempt to make similar remote mounts.
 The decision to disallow
-intermediary servers is based on several factors.  
+intermediary servers is based on several factors.
 First, the existence
 of an intermediary will impact the performance characteristics of the
 system;  the potential performance implications are so complex that it
 seems best to require direct communication between a client and server.
 Second, the existence of an intermediary complicates access control;
 it is much simpler to require a client and server to establish direct
-agreements for service.  
+agreements for service.
 Finally, disallowing intermediaries prevents
 cycles in the service arrangements;  Sun prefers this to detection or
 avoidance schemes.
@@ -860,12 +860,12 @@ For example, the ``special file'' abstraction of devices
 is not supported for remote filesystems
 because it is felt that the interface to devices would greatly
 complicate the NFS interface; instead, devices are implemented in
-a local 
+a local
 .I /dev
-VFS.  
+VFS.
 Other incompatibilities are
 due to the fact that NFS servers are
-stateless.  
+stateless.
 For example, file locking and guaranteed APPEND_MODE
 are not supported in the remote case.
 .bp

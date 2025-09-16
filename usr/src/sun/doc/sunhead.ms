@@ -9,9 +9,9 @@
 .nr VS 14
 .ds Un \s-1UNIX\s0
 .\" define string Un = UNIX in smaller point size
-.fp 7 L
+.fp 7 C
 .\" Put constant width font in position 7
-.fp 6 LB
+.fp 6 CB
 .\" Put bold constant width font in position 6
 .\" The next 2 definitions are for constant width displays
 .\" LS for display start and LF for display finish
